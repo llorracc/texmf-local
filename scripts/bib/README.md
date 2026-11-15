@@ -8,6 +8,8 @@ commit messages.
 
 - **Keys are permanent.** Papers cite them, so a key is never renamed or removed. A work already in the file does not
   get a second key.
+- **A new key contains neither `&` nor `:`**, as in `ghosDespiteUzawa` or `ashrafWeilGrowth`. Older keys that have
+  them, such as `barro&salaimartin:book`, are cited as they are and stay.
 - **A superseded version keeps its own key.** The plain key holds the published or current version; the older one gets
   a suffix, such as `rameyFrancisLeisureNBERWP`, `stock&watson:handbookWP` or `romer:textEd4`.
 - **Check a correction or a new entry against a record of the work,** Crossref first, and OpenAlex or RePEc where
