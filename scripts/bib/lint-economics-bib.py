@@ -22,6 +22,8 @@ Checks (each is an error):
   accent   must enclose its letter: {\\'e}, not {\\'}e. MyST's parser (citation-js)
            cannot read the second form, and one such entry stops MyST reading
            the whole .bib; LaTeX errors on it too.
+           An accented i or j is {\\'i}, not {\\'\\i}: MyST's PDF export turns the
+           dotless form into a LaTeX error.
            An @inbook whose crossref parent has no author stops MyST the same way.
   name     an author or editor may have at most two commas between "and"s.
 
@@ -45,6 +47,7 @@ PATHLIKE = re.compile(r"(\.{0,2}/|~/)\S*|\S*/\S*\.(nb|m|py|ipynb|pdf|tex|zip|htm
 URL = re.compile(r"https?://", re.I)
 STRAY_ENTRY = re.compile(r"@[A-Za-z]+\s*\{")
 SPLIT_ACCENT = re.compile(r"""\{\\(?:['"`^~=.]|[uvHckrbdt])\}""")
+DOTLESS_ACCENT = re.compile(r"""\\(?:['"`^~=.]|[uvH](?![A-Za-z]))\s*\{?\s*\\[ij](?![A-Za-z])""")
 NAME_FIELDS = ("author", "editor")
 HEAD = re.compile(r"^@([A-Za-z]+)\s*([{(])", re.M)
 NON_ENTRIES = {"comment", "preamble", "string"}
@@ -204,6 +207,8 @@ def main():
                 errors.append(f"entry    {key}: field {name} contains another entry")
             if SPLIT_ACCENT.search(raw):
                 errors.append(f"accent   {key}: field {name} has an accent split from its letter")
+            if DOTLESS_ACCENT.search(raw):
+                errors.append(f"accent   {key}: field {name} accents a dotless \\i or \\j; write {{\\'i}}")
         for field in NAME_FIELDS:
             if field in fields:
                 for person in re.split(r"\s+and\s+", clean(fields[field])):
