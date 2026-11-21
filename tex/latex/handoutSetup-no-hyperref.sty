@@ -1,6 +1,6 @@
 \usepackage{handoutShortcuts}
 \RequirePackage{wasysym
-,psibycus % Greek language package, including koppa 
+%,psibycus % Greek language package, including koppa 
 ,ushort
 %,lscape % Pages in landscape mode go inside \begin{landscape}\end{landscape} % CONFLICTS WITH EPSTOPDF 
 }
@@ -46,18 +46,24 @@
 %\providecommand{\abstractSizeDefault}{\large}
 }
 
+% Koppa, the Greek letter for Tobin's q (\q in handoutShortcuts), as the book prints it.
+% The Ibycus font is loaded directly: psibycus, above, also loads ibycus4.map, which takes
+% over upper-ASCII input and stops any document containing UTF-8 text. Without the font
+% (TeX Live's ibygrk), \koppa falls back to a bold q.
 \provideboolean{KoppaOn}
-\setboolean{KoppaOn}{true}
-%\setboolean{KoppaOn}{false}
+\IfFileExists{Uibycus.fd}{\setboolean{KoppaOn}{true}}{\setboolean{KoppaOn}{false}}
 
 \ifthenelse{\boolean{KoppaOn}}{
+\input{Uibycus.fd}
+\providecommand{\greek}{\fontencoding{OT1}\fontfamily{ibycus}\selectfont}
 \providecommand{\koppa}{\text{\greek{k+}}}
 \providecommand{\Koppa}{\text{\greek{K+}}}
 \providecommand{\sampi}{\text{\greek{s+}}}
 \providecommand{\cigma}{\text{\greek{c+}}}
 \providecommand{\Cigma}{\text{\greek{C+}}}
 }{
-\def\koppa{\mathbf{q}}\providecommand{\koppa}{$\mathbf{q}$}\providecommand{\Koppa}{$\mathbf{Q}$}
+\PackageWarningNoLine{handoutSetup}{Uibycus.fd not found; \protect\koppa\space prints a bold q}
+\providecommand{\koppa}{\mathbf{q}}\providecommand{\Koppa}{\mathbf{Q}}
 }
 
 % Keep the elements in the argument #1 together on the same page
