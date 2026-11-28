@@ -5,6 +5,17 @@
 %,lscape % Pages in landscape mode go inside \begin{landscape}\end{landscape} % CONFLICTS WITH EPSTOPDF 
 }
 
+% Keep the build date, the file ID and file paths out of the PDF, so a PDF rebuilt from unchanged
+% sources is byte-identical to the last one and git sees no change. pdfsuppressruntime's settings
+% are pdfTeX's and XeTeX's; LuaTeX names the same settings differently, so it gets them here.
+\RequirePackage{iftex}
+\ifLuaTeX
+  \pdfvariable suppressoptionalinfo 623 % banner, file names, page numbers, info dicts, both dates, ID
+  \pdfvariable trailerid {}
+\else
+  \RequirePackage{pdfsuppressruntime}
+\fi
+
 \newenvironment{CDCPrivate} % Environment for extra material not wanted in the public document
 {\marginpar{\tiny beginCDC}}{\marginpar{\tiny endCDC}} % CDCPrivate
 
@@ -164,7 +175,7 @@
 
 %\newenvironment{tabularTitle}{\tabularTitle}{\endtabularTitle}
 \newenvironment{tabularTitle}{\tabular}{\endtabular}
-\providecommand{\handoutHeader}{{\tiny \noindent $^\copyright$\today, \href{https://www.econ2.jhu.edu/people/ccarroll/}{Christopher D. Carroll} \hfill \href{https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes}{\jobname}}\medskip\medskip
+\providecommand{\handoutHeader}{{\tiny \noindent $^\copyright$~\href{https://www.econ2.jhu.edu/people/ccarroll/}{Christopher D. Carroll} \hfill \href{https://www.econ2.jhu.edu/people/ccarroll/public/lecturenotes}{\jobname}}\medskip\medskip
 \ifthenelse{\boolean{bigPrint}}{\large}{}
 \ifthenelse{\boolean{BigAndWide}}{\large}{}
 \opt{Web}{\large}
