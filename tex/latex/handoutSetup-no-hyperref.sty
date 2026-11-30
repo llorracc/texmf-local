@@ -6,15 +6,8 @@
 }
 
 % Keep the build date, the file ID and file paths out of the PDF, so a PDF rebuilt from unchanged
-% sources is byte-identical to the last one and git sees no change. pdfsuppressruntime's settings
-% are pdfTeX's and XeTeX's; LuaTeX names the same settings differently, so it gets them here.
-\RequirePackage{iftex}
-\ifLuaTeX
-  \pdfvariable suppressoptionalinfo 623 % banner, file names, page numbers, info dicts, both dates, ID
-  \pdfvariable trailerid {}
-\else
-  \RequirePackage{pdfsuppressruntime}
-\fi
+% sources is byte-identical to the last one and git sees no change.
+\RequirePackage{pdfsuppressruntime}
 
 \newenvironment{CDCPrivate} % Environment for extra material not wanted in the public document
 {\marginpar{\tiny beginCDC}}{\marginpar{\tiny endCDC}} % CDCPrivate
