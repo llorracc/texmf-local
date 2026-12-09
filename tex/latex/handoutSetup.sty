@@ -157,13 +157,20 @@ ushort
 
 %\definecolor{darkblue}{rgb}{0.055,0.094,0.7}
 %\definecolor{darkred}{rgb}{0.6,0,0}
-\hypersetup{colorlinks=true,           % put a box around links
-   linkbordercolor = {1 0 0}, % the box will be red
-   pdfborder = {1 0 0},       % 
-%   bookmarks=true,            % PDF will contain an index on the RHS
-%   urlcolor=darkred,
-%   citecolor=darkblue,
-%   linkcolor=darkred
+% Link colors (Chris Carroll, 2026-12-06): a muted blue for links within the document (cross-references,
+% citations), burgundy for links that leave it (web addresses, other files). No boxes: colorlinks turns
+% them off, and some viewers, such as Preview, never draw them. They come from econark-linkcolors.sty
+% (econ-ark-tools) when it is on the search path, and otherwise from the same colors written here, so
+% that a copy of this file that travels without it still builds; keep the two in step. The colors are in
+% the rgb model, which the color package accepts; its HTML model needs xcolor, and loading xcolor here
+% would clash with a document that loads it later with options of its own.
+\IfFileExists{econark-linkcolors.sty}{\RequirePackage{econark-linkcolors}}{%
+  \RequirePackage{color}%
+  \definecolor{linkblue}{rgb}{0.12157,0.30196,0.58039}%     #1F4D94
+  \definecolor{linkburgundy}{rgb}{0.54510,0.11765,0.24706}% #8B1E3F
+  \hypersetup{colorlinks=true, pdfborder={0 0 0},
+    linkcolor=linkblue, citecolor=linkblue,
+    urlcolor=linkburgundy, filecolor=linkburgundy, runcolor=linkburgundy}%
 }
 
 %% Define the title table as different from the regular table
