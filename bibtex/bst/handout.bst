@@ -121,6 +121,7 @@ ENTRY
     series
     title
     type
+    url
     volume
     year
   }
@@ -666,6 +667,22 @@ FUNCTION {format.incoll.inproc.crossref}
   "\cite{" * crossref * "}" *
 }
 
+%%% CDC 2026-12-10: an entry's url prints when it has no note. A note usually carries the link
+%%% already (note = {\url{...}}), so the url is not printed twice.
+FUNCTION {format.url}
+{ url empty$
+    { "" }
+    { "\url{" url * "}" * }
+  if$
+}
+
+FUNCTION {note.or.url}
+{ note empty$
+    { format.url output }
+    { note output }
+  if$
+}
+
 FUNCTION {article}
 { output.bibitem
   format.authors "author" output.check
@@ -680,7 +697,7 @@ FUNCTION {article}
       format.pages output
     }
   if$
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -712,7 +729,7 @@ FUNCTION {book}
     }
   if$
   format.edition output
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -724,7 +741,7 @@ FUNCTION {booklet}
   format.title "title" output.check
   howpublished output
   address output
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -756,7 +773,7 @@ FUNCTION {inbook}
     }
   if$
   format.edition output
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -780,7 +797,7 @@ FUNCTION {incollection}
       format.chapter.pages output
     }
   if$
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -804,7 +821,7 @@ FUNCTION {inproceedings}
       format.pages output
     }
   if$
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -826,7 +843,7 @@ FUNCTION {issue}
       format.pages output
     }
   if$
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -839,7 +856,7 @@ FUNCTION {manual}
   organization output
   address output
   format.edition output
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -852,7 +869,7 @@ FUNCTION {mastersthesis}
   "Master's thesis" format.thesis.type output.nonnull
   school "school" output.check
   address output
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -863,7 +880,7 @@ FUNCTION {misc}
   format.date "year" output.check
   format.title output
   howpublished output
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -876,7 +893,7 @@ FUNCTION {phdthesis}
   "Ph.D. thesis" format.thesis.type output.nonnull
   school "school" output.check
   address output
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -892,7 +909,7 @@ FUNCTION {proceedings}
   new.sentence
   organization output
   publisher output
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -905,7 +922,7 @@ FUNCTION {techreport}
   format.tr.number output.nonnull
   institution "institution" output.check
   address output
-  note output
+  note.or.url
   fin.entry
 }
 
@@ -1261,6 +1278,7 @@ FUNCTION {begin.bib}
     { preamble$ write$ newline$ }
   if$
 %%%KCB: add defn of \BySame, can be overridden in document
+"\providecommand{\url}[1]{\texttt{#1}}" write$ newline$
 "\ifx\undefined\BySame" write$ newline$
   "\newcommand{\BySame}{\leavevmode\rule[.5ex]{3em}{.5pt}\ }"
        write$ newline$
